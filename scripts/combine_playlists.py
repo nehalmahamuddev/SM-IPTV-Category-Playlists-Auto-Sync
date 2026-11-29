@@ -30,6 +30,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
+from channel_filter import is_promotional_channel
 from refine_playlists import format_channel_to_m3u, refine_channel_metadata
 
 
@@ -107,7 +108,11 @@ def combine_sources(
         for raw_ch in source_channels:
             key = canonical_channel_key(raw_ch)
             category = (raw_ch.get("category") or "other").strip() or "other"
-            incoming_servers = _extract_servers(raw_ch)
+            raw_name = (raw_ch.get("name") or key).strip()
+            incoming_servers = [
+                srv for srv in _extract_servers(raw_ch)
+                if not is_promotional_channel(raw_name, srv.get("stream_url", ""))[0]
+            ]
             if not incoming_servers:
                 continue
 

@@ -14,6 +14,12 @@ import unicodedata
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Tuple, Any
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+from channel_filter import is_promotional_channel
+
 INPUT_DIR = os.environ.get("RAW_PLAYLISTS_DIR", "playlists")
 OUTPUT_DIR = os.environ.get("REFINED_OUTPUT_DIR", "output")
 GITHUB_REPO = os.environ.get("GITHUB_REPOSITORY", "nehalmahamuddev/SM-IPTV-Category-Playlists-Auto-Sync")
@@ -132,14 +138,18 @@ def parse_m3u_file(filepath: str, default_category: str) -> List[Dict[str, Any]]
                 logo = logo_m.group(1) if logo_m else ""
                 category = group_m.group(1) if group_m else default_category
 
-                items.append({
-                    "raw_title": raw_title,
-                    "logo": logo,
-                    "category": category,
-                    "stream_url": stream_url,
-                    "headers": current_headers,
-                    "drm": current_drm
-                })
+                blocked, reason = is_promotional_channel(raw_title, stream_url)
+                if blocked:
+                    print(f"   [Filter] Blocked '{raw_title}' ({stream_url}) -> {reason}")
+                else:
+                    items.append({
+                        "raw_title": raw_title,
+                        "logo": logo,
+                        "category": category,
+                        "stream_url": stream_url,
+                        "headers": current_headers,
+                        "drm": current_drm
+                    })
 
             current_inf = None
             current_headers = {}

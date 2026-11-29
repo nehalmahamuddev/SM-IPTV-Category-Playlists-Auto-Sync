@@ -30,6 +30,12 @@ try:
 except ImportError:
     requests = None
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+from channel_filter import is_promotional_channel
+
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
@@ -159,6 +165,11 @@ def format_channel_m3u(ch: Dict[str, Any], group_title: str) -> List[str]:
     logo = (ch.get("logo") or "").strip()
     stream_url = (ch.get("stream_url") or "").strip()
     if not stream_url:
+        return []
+
+    blocked, reason = is_promotional_channel(name, stream_url)
+    if blocked:
+        print(f"   [Filter] Blocked '{name}' ({stream_url}) -> {reason}")
         return []
 
     referer = ch.get("referer")
