@@ -57,6 +57,7 @@ BASE_PRO_URL = os.environ.get("BASE_PRO_URL", "https://pabbdyzone.shop/")
 MAX_WORKERS = int(os.environ.get("MAX_WORKERS", "16"))
 PURGE_HOURS = int(os.environ.get("PURGE_HOURS", "3"))
 OUTPUT_DIR = os.environ.get("OUTPUT_DIR", ".")
+ENABLE_DB_SYNC = os.environ.get("ENABLE_DB_SYNC", "true").lower() == "true"
 
 # Tier-1 AES-128-CBC Keys for PlayZ TV (Px.app engine)
 KEY_PX = b"cz14RStkN01PVE5w"
@@ -661,7 +662,7 @@ def main():
         f.write(hashlib.sha256(raw_feed.encode("utf-8")).hexdigest())
 
     # 7. Synchronize with Supabase
-    if SUPABASE_URL:
+    if ENABLE_DB_SYNC and SUPABASE_URL:
         db = SupabaseSyncClient(
             base_url=SUPABASE_URL,
             service_key=SUPABASE_SERVICE_ROLE_KEY,
@@ -754,6 +755,8 @@ def main():
         purged_ch = db.delete_stale_event_channels(active_channel_ids)
         if purged_ch:
             logger.info(f"Purged {purged_ch} orphaned event channels.")
+    elif not ENABLE_DB_SYNC:
+        logger.info("Skipping Supabase database synchronization (ENABLE_DB_SYNC=false).")
 
     duration = time.time() - t_start
     logger.info("==================================================")

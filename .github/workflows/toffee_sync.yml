@@ -33,7 +33,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Sync Toffee Playlists & Update Supabase
+      - name: Sync Toffee Playlists (DB Sync Disabled)
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://hqmhuvsjlykrdusfkmeg.supabase.co' }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -41,7 +41,7 @@ jobs:
           PLAYLISTS_DIR: playlists
           OUTPUT_DIR: output
         run: |
-          python scripts/sync_toffee.py
+          python scripts/sync_toffee.py --skip-db
 
       - name: Build Combined Multi-Source M3U & JSON
         env:

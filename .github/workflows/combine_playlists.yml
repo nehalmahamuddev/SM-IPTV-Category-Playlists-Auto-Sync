@@ -1,0 +1,69 @@
+name: Combine All Sources & Categories Playlist
+
+on:
+  workflow_run:
+    workflows:
+      - "SM IPTV Category Playlists Auto-Sync"
+      - "Toffee Category Auto-Sync & Database Update"
+    types:
+      - completed
+  push:
+    branches: [ main ]
+    paths:
+      - 'output/channels.json'
+      - 'output/toffee.json'
+      - 'scripts/combine_playlists.py'
+      - '.github/workflows/combine_playlists.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: combine-playlists
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  combine-playlists:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'requirements.txt'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build Combined Multi-Source M3U & JSON
+        env:
+          CHANNELS_JSON_PATH: output/channels.json
+          TOFFEE_JSON_PATH: output/toffee.json
+          OUTPUT_DIR: output
+        run: |
+          python scripts/combine_playlists.py
+
+      - name: Commit and push combined playlist & JSON
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add output/combined.m3u output/combined.json
+          if ! git diff --staged --quiet; then
+            git commit -m "auto: update combined m3u & json [skip ci]"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No changes detected in combined.m3u or combined.json."
+          fi

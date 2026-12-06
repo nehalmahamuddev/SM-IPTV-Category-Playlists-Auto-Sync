@@ -25,6 +25,8 @@ jobs:
   sync-category-playlists:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      ENABLE_DB_SYNC: "false"
 
     steps:
       - name: Checkout repository
@@ -75,7 +77,7 @@ jobs:
           python scripts/combine_playlists.py
 
       - name: Sync Refined Channels & Multi-Stream Servers to Supabase
-        if: steps.generate.outputs.fallback != 'true'
+        if: steps.generate.outputs.fallback != 'true' && env.ENABLE_DB_SYNC == 'true'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://hqmhuvsjlykrdusfkmeg.supabase.co' }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
