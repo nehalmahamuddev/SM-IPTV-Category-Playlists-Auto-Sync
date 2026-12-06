@@ -1,6 +1,6 @@
 #EXTM3U name="SM IPTV Latest - Hindi"
 # Category: Hindi
-# Updated: 2026-12-06 17:19:38 UTC
+# Updated: 2026-12-06 23:29:23 UTC
 
 #EXTINF:-1 tvg-id="99" tvg-name="Sony Max HD" tvg-logo="https://i.postimg.cc/zX9vhkhB/20250529-131834.png" group-title="Hindi" http-referrer="https://techandeat.online",Sony Max HD
 #EXTVLCOPT:http-referrer=https://techandeat.online
@@ -9,8 +9,9 @@ https://techandeat.online/sliv/stream.m3u8?id=1000009247
 http://sm-monirul.xyz/@sm_iptv_bd/live.php?id=and_picturs_hd&sm=.m3u8
 #EXTINF:-1 tvg-id="101" tvg-name="And Xplore" tvg-logo="https://i.postimg.cc/jSC6CM6N/and-xplore.png" group-title="Hindi",And Xplore
 http://sm-monirul.xyz/@sm_iptv_bd/live.php?id=and_xplore&sm=.m3u8
-#EXTINF:-1 tvg-id="102" tvg-name="Star Movie" tvg-logo="https://i.postimg.cc/v8z5zJ3g/star-movies.png" group-title="Hindi",Star Movie
-http://sm-monirul.xyz/@sm_iptv_bd/live.php?id=star_movies_hd&sm=.m3u8
+#EXTINF:-1 tvg-id="102" tvg-name="Star Movie" tvg-logo="https://i.postimg.cc/v8z5zJ3g/star-movies.png" group-title="Hindi" http-referrer="https://torongoplus.vercel.app",Star Movie
+#EXTVLCOPT:http-referrer=https://torongoplus.vercel.app
+https://bdix.iptv-channels.workers.dev/live/starmovies_hd.m3u8
 #EXTINF:-1 tvg-id="103" tvg-name="Star Movies Select" tvg-logo="https://i.postimg.cc/bYT1T73s/star-movies-select.png" group-title="Hindi",Star Movies Select
 http://sm-monirul.xyz/@sm_iptv_bd/live.php?id=star_movies_select_hd&sm=.m3u8
 #EXTINF:-1 tvg-id="104" tvg-name="Star Gold HD" tvg-logo="https://i.postimg.cc/PqN0KF2M/20251202-090224.png" group-title="Hindi",Star Gold HD
@@ -43,20 +44,16 @@ https://toffee.sm-monirul-islam-rs.workers.dev/zee_tv_hd/index.m3u8
 https://toffee.sm-monirul-islam-rs.workers.dev/zee_cafe/index.m3u8
 #EXTINF:-1 tvg-id="118" tvg-name="Zee Bollywood" tvg-logo="https://i.postimg.cc/x81JsTj1/20250529-134250.png" group-title="Hindi",Zee Bollywood
 https://toffee.sm-monirul-islam-rs.workers.dev/zee_bollywood/index.m3u8
-#EXTINF:-1 tvg-id="119" tvg-name="Sony Television HD" tvg-logo="https://i.postimg.cc/0yDQ0JGC/20250529-131726.png" group-title="Hindi" http-referrer="https://techandeat.online",Sony Television HD
-#EXTVLCOPT:http-referrer=https://techandeat.online
-https://techandeat.online/sliv/stream.m3u8?id=1000009246
-#EXTINF:-1 tvg-id="120" tvg-name="Sony Max" tvg-logo="https://i.postimg.cc/zX9vhkhB/20250529-131834.png" group-title="Hindi" http-referrer="https://techandeat.online",Sony Max
-#EXTVLCOPT:http-referrer=https://techandeat.online
-https://techandeat.online/sliv/stream.m3u8?id=1000009249
+#EXTINF:-1 tvg-id="119" tvg-name="Sony Television HD" tvg-logo="https://i.postimg.cc/0yDQ0JGC/20250529-131726.png" group-title="Hindi",Sony Television HD
+https://toffee.sm-monirul-islam-rs.workers.dev/sony_entertainment_television/index.m3u8
+#EXTINF:-1 tvg-id="120" tvg-name="Sony Max" tvg-logo="https://i.postimg.cc/zX9vhkhB/20250529-131834.png" group-title="Hindi",Sony Max
+https://toffee.sm-monirul-islam-rs.workers.dev/sony_max/index.m3u8
 #EXTINF:-1 tvg-id="121" tvg-name="Sony Max 1" tvg-logo="https://i.postimg.cc/k4Dv0q86/1000120489.jpg" group-title="Hindi",Sony Max 1
 http://live.balajibroadband.com:3500/live/3418.m3u8
-#EXTINF:-1 tvg-id="122" tvg-name="Sony Max 2" tvg-logo="https://i.postimg.cc/KYbYqvJh/20250529-132238.png" group-title="Hindi" http-referrer="https://techandeat.online",Sony Max 2
-#EXTVLCOPT:http-referrer=https://techandeat.online
-https://techandeat.online/sliv/stream.m3u8?id=1000044878
-#EXTINF:-1 tvg-id="123" tvg-name="Sony Sab HD" tvg-logo="https://i.postimg.cc/442mfGNp/20250529-132607.png" group-title="Hindi" http-referrer="https://techandeat.online",Sony Sab HD
-#EXTVLCOPT:http-referrer=https://techandeat.online
-https://techandeat.online/sliv/stream.m3u8?id=1000009248
+#EXTINF:-1 tvg-id="122" tvg-name="Sony Max 2" tvg-logo="https://i.postimg.cc/KYbYqvJh/20250529-132238.png" group-title="Hindi",Sony Max 2
+https://toffee.sm-monirul-islam-rs.workers.dev/sony_max_2/index.m3u8
+#EXTINF:-1 tvg-id="123" tvg-name="Sony Sab HD" tvg-logo="https://i.postimg.cc/442mfGNp/20250529-132607.png" group-title="Hindi",Sony Sab HD
+https://toffee.sm-monirul-islam-rs.workers.dev/sony_sab_hd/index.m3u8
 #EXTINF:-1 tvg-id="124" tvg-name="Sony Pal" tvg-logo="https://i.postimg.cc/rsHmQ1Yf/20250529-132755.png" group-title="Hindi" http-referrer="https://techandeat.online",Sony Pal
 #EXTVLCOPT:http-referrer=https://techandeat.online
 https://techandeat.online/sliv/stream.m3u8?id=1000009273
@@ -68,9 +65,8 @@ https://e77bef9b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctY2
 #EXTINF:-1 tvg-id="127" tvg-name="Sony Marathi" tvg-logo="https://i.postimg.cc/mZ6Xz0ds/Hridoy-TV-pro-(19).webp" group-title="Hindi" http-referrer="https://techandeat.online",Sony Marathi
 #EXTVLCOPT:http-referrer=https://techandeat.online
 https://techandeat.online/sliv/stream.m3u8?id=1000009259
-#EXTINF:-1 tvg-id="128" tvg-name="Sony Pix" tvg-logo="https://i.postimg.cc/yYTkD4Z5/20251222-213710.png" group-title="Hindi" http-referrer="https://techandeat.online",Sony Pix
-#EXTVLCOPT:http-referrer=https://techandeat.online
-https://techandeat.online/sliv/stream.m3u8?id=1000009258
+#EXTINF:-1 tvg-id="128" tvg-name="Sony Pix" tvg-logo="https://i.postimg.cc/yYTkD4Z5/20251222-213710.png" group-title="Hindi",Sony Pix
+https://toffee.sm-monirul-islam-rs.workers.dev/sony_pix_hd/index.m3u8
 #EXTINF:-1 tvg-id="129" tvg-name="Sony One Hite" tvg-logo="https://i.postimg.cc/sg8zHMzq/sony_one.webp" group-title="Hindi",Sony One Hite
 https://5098a8b860504a3690fd2e7c0a18d68f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-817-FR-SONYONEHITSACTION-LG_FR/playlist.m3u8
 #EXTINF:-1 tvg-id="130" tvg-name="Sony BBC Earth HD" tvg-logo="https://assets-prod.services.toffeelive.com/MC6C-JQBv9knK3AHUzUT/posters/a8c32fd3-2ba7-437c-85ac-de2f1b2fa6ca.webp" group-title="Hindi",Sony BBC Earth HD
