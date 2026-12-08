@@ -1,6 +1,6 @@
 #EXTM3U name="SM IPTV Latest - Sports"
 # Category: Sports
-# Updated: 2026-12-08 04:45:27 UTC
+# Updated: 2026-12-08 16:05:06 UTC
 
 #EXTINF:-1 tvg-id="64" tvg-name="T Sports" tvg-logo="https://i.postimg.cc/26pLYgzB/1000115823.jpg" group-title="Sports",T Sports
 http://103.114.11.37:8081/T-Sports-FHD/index.m3u8?token=sbox
@@ -9,15 +9,14 @@ http://103.114.11.37:8081/PTV/index.m3u8?token=sbox
 #EXTINF:-1 tvg-id="66" tvg-name="Unite Sports 1" tvg-logo="https://i.postimg.cc/cJgxdQT1/sm-unite8-sports1.webp" group-title="Sports",Unite Sports 1
 http://103.114.11.37:8081/Unite8-sports-1/index.m3u8?token=sbox
 #EXTINF:-1 tvg-id="67" tvg-name="Sony Ten 1" tvg-logo="https://i.postimg.cc/cH2Cc7zX/20250529-122631.png" group-title="Sports",Sony Ten 1
-https://toffee.sm-monirul-islam-rs.workers.dev/sony_ten_sports_1_hd/index.m3u8
+http://2nd.sm-monirul.top/@sm_iptv_bd/ultra_stream.php?id=sony_ten_1_hd&sm=.m3u8
 #EXTINF:-1 tvg-id="68" tvg-name="Sony Ten 2" tvg-logo="https://i.postimg.cc/x12k7R1Z/20250529-122855.png" group-title="Sports" http-referrer="https://techandeat.online",Sony Ten 2
 #EXTVLCOPT:http-referrer=https://techandeat.online
-https://toffee.sm-monirul-islam-rs.workers.dev/sony_ten_sports_2_hd/index.m3u8
+http://2nd.sm-monirul.top/@sm_iptv_bd/ultra_stream.php?id=sony_ten_2_hd&sm=.m3u8
 #EXTINF:-1 tvg-id="69" tvg-name="Sony Ten 3" tvg-logo="https://i.postimg.cc/vH9g3jb9/20250529-123011.png" group-title="Sports",Sony Ten 3
-https://toffee.sm-monirul-islam-rs.workers.dev/sony_ten_sports_5_hd/index.m3u8
-#EXTINF:-1 tvg-id="70" tvg-name="Sony Ten 5" tvg-logo="https://i.postimg.cc/kMLRN93q/20250529-123147.png" group-title="Sports" http-referrer="https://techandeat.online",Sony Ten 5
-#EXTVLCOPT:http-referrer=https://techandeat.online
-https://techandeat.online/sliv/stream.m3u8?id=1000009275
+http://2nd.sm-monirul.top/@sm_iptv_bd/ultra_stream.php?id=sony_ten_3_hd&sm=.m3u8
+#EXTINF:-1 tvg-id="70" tvg-name="Sony Ten 5" tvg-logo="https://i.postimg.cc/kMLRN93q/20250529-123147.png" group-title="Sports",Sony Ten 5
+http://2nd.sm-monirul.top/@sm_iptv_bd/ultra_stream.php?id=sony_ten_5_hd&sm=.m3u8
 #EXTINF:-1 tvg-id="71" tvg-name="Sony Ten Cricket" tvg-logo="https://i.postimg.cc/SK2SmWVF/sm-ten-cricket.jpg" group-title="Sports",Sony Ten Cricket
 https://toffee.sm-monirul-islam-rs.workers.dev/sony_ten_cricket/index.m3u8
 #EXTINF:-1 tvg-id="72" tvg-name="Ten Sports" tvg-logo="https://i.postimg.cc/Bv4jbHrr/1000116232.jpg" group-title="Sports",Ten Sports
@@ -45,7 +44,7 @@ https://bl.rutube.ru/livestream/7c13a51576b9ff2601f08f5d57dd5169/index.m3u8?s=ui
 #EXTINF:-1 tvg-id="81" tvg-name="Fox 501" tvg-logo="https://img-284.media.info/i/bg/6/6550-1489224113.webp" group-title="Sports",Fox 501
 https://zibo1.tvhunter.top/foxx/index.m3u8?token=ZIBOPLAYVS
 #EXTINF:-1 tvg-id="82" tvg-name="Willow By Cricbuzz" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwp05ehKXy0_vv8JVVAgveKpw7_umr3U1lPxPkDwC8uQ&s=10" group-title="Sports",Willow By Cricbuzz
-https://tvsen7.aynaott.com/rEBp38Ax/index.m3u8
+https://tvsen7.aynaott.com/Sports1/index.m3u8
 #EXTINF:-1 tvg-id="83" tvg-name="Eurosports" tvg-logo="https://assets-prod.services.toffeelive.com/Uy6Q-JQBv9knK3AHcDUQ/posters/01709bcd-6d53-4710-a64f-bc49cecf1d61.webp" group-title="Sports",Eurosports
 https://toffee.sm-monirul-islam-rs.workers.dev/eurosport_hd/index.m3u8
 #EXTINF:-1 tvg-id="84" tvg-name="WWE" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFZqdVMVpzooYNv3fZUzBXmWCy5rOetnyES09tCvm4TA&s" group-title="Sports",WWE
