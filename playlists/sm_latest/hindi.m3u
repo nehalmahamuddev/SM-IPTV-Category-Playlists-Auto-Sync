@@ -1,6 +1,6 @@
 #EXTM3U name="SM IPTV Latest - Hindi"
 # Category: Hindi
-# Updated: 2026-12-11 10:58:48 UTC
+# Updated: 2026-12-12 03:57:54 UTC
 
 #EXTINF:-1 tvg-id="99" tvg-name="Sony Max HD" tvg-logo="https://i.postimg.cc/zX9vhkhB/20250529-131834.png" group-title="Hindi",Sony Max HD
 http://live.balajibroadband.com:3500/live/476.m3u8
@@ -8,19 +8,18 @@ http://live.balajibroadband.com:3500/live/476.m3u8
 http://sm-monirul.xyz/@sm_iptv_bd/live.php?id=and_picturs_hd&sm=.m3u8
 #EXTINF:-1 tvg-id="101" tvg-name="And Xplore" tvg-logo="https://i.postimg.cc/jSC6CM6N/and-xplore.png" group-title="Hindi",And Xplore
 http://sm-monirul.xyz/@sm_iptv_bd/live.php?id=and_xplore&sm=.m3u8
-#EXTINF:-1 tvg-id="102" tvg-name="Star Movie" tvg-logo="https://i.postimg.cc/v8z5zJ3g/star-movies.png" group-title="Hindi" http-referrer="https://torongoplus.vercel.app",Star Movie
-#EXTVLCOPT:http-referrer=https://torongoplus.vercel.app
-https://bdix.iptv-channels.workers.dev/live/starmovies_hd.m3u8
+#EXTINF:-1 tvg-id="102" tvg-name="Star Movie" tvg-logo="https://i.postimg.cc/v8z5zJ3g/star-movies.png" group-title="Hindi",Star Movie
+http://103.205.132.29:8081/Star-Movies/index.m3u8?token=scn
 #EXTINF:-1 tvg-id="103" tvg-name="Star Movies Select" tvg-logo="https://i.postimg.cc/bYT1T73s/star-movies-select.png" group-title="Hindi",Star Movies Select
 http://sm-monirul.xyz/@sm_iptv_bd/live.php?id=star_movies_select_hd&sm=.m3u8
 #EXTINF:-1 tvg-id="104" tvg-name="Star Gold HD" tvg-logo="https://i.postimg.cc/PqN0KF2M/20251202-090224.png" group-title="Hindi",Star Gold HD
-http://31.42.176.223/live.ts?channelId=196&uid=5005&deviceMac=00:1A:79:8C:0C:E9
+http://103.205.132.29:8081/StarGold/index.m3u8?token=scn
 #EXTINF:-1 tvg-id="105" tvg-name="Star Gold 2" tvg-logo="https://i.postimg.cc/6q3Qjm9p/star-gold-2.png" group-title="Hindi",Star Gold 2
 https://mac.sm-monirul.top/mac_channel/star_gold_2_hd.m3u8
 #EXTINF:-1 tvg-id="106" tvg-name="Star Gold Select hd" tvg-logo="https://i.postimg.cc/8kMDDGYQ/star-gold-select.png" group-title="Hindi",Star Gold Select hd
 https://mac.sm-monirul.top/mac_channel/star_gold_select_hd.m3u8
 #EXTINF:-1 tvg-id="107" tvg-name="Star Gold Thrills" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSb-r9IOycdv_L_Yg0WCWPoPDUaYufTsaIh63KLqdEzGQ&s=10" group-title="Hindi",Star Gold Thrills
-http://tv.cloudcdn.me:80/live.ts?channelId=215&uid=5005&deviceMac=00:1A:79:8C:0C:E9
+http://main.light-ott.net/play/live.php?mac=00%3A1A%3A79%3A1D%3A12%3A35&stream=373005&extension=ts
 #EXTINF:-1 tvg-id="108" tvg-name="Star Bharat" tvg-logo="https://i.postimg.cc/dQrvvFfc/star-bharat.png" group-title="Hindi",Star Bharat
 https://d1taaads3ztvmu.cloudfront.net/120723/smil:lifeokuk.smil/chunklist_b2628000.m3u8
 #EXTINF:-1 tvg-id="109" tvg-name="Star Plus HD" tvg-logo="https://i.postimg.cc/q7gWQZjw/20251202-090307.png" group-title="Hindi",Star Plus HD
