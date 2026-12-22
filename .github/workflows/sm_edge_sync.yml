@@ -45,8 +45,8 @@ jobs:
 
       - name: Run SM IPTV Edge Playlist Sync
         env:
-          SM_EDGE_CHANNELS_URL: "https://djzgejnptardaliqlgpu.supabase.co/functions/v1/get-channels"
-          SM_EDGE_SIGNING_SECRET: ${{ secrets.SM_EDGE_SIGNING_SECRET || 'key' }}
+          SM_EDGE_CHANNELS_URL: "https://djzgejnptardaliqlgpu.supabase.co/functions/v1/sm-channels"
+          SM_EDGE_SIGNING_SECRET: ${{ secrets.SM_EDGE_SIGNING_SECRET || 'smKey' }}
           PLAYLISTS_DIR: playlists/sm_latest
           ENABLE_DB_SYNC: "false"
         run: |

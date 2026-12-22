@@ -2,8 +2,8 @@
 """
 SM IPTV Latest Supabase Edge Function Sync
 Fetches linear channels directly from SM IPTV v2.5 Supabase Edge Function:
-  GET https://djzgejnptardaliqlgpu.supabase.co/functions/v1/get-channels
-using HMAC-SHA256 request signing with secret key 'key'.
+  GET https://djzgejnptardaliqlgpu.supabase.co/functions/v1/sm-channels
+using HMAC-SHA256 request signing with secret key 'smKey'.
 
 Generates:
 1. Individual category M3U files in `playlists/sm_latest/` (e.g. kids.m3u, bangla.m3u)
@@ -41,9 +41,9 @@ from channel_filter import is_promotional_channel
 # ---------------------------------------------------------------------------
 SUPABASE_EDGE_URL = os.environ.get(
     "SM_EDGE_CHANNELS_URL",
-    "https://djzgejnptardaliqlgpu.supabase.co/functions/v1/get-channels"
+    "https://djzgejnptardaliqlgpu.supabase.co/functions/v1/sm-channels"
 )
-SIGNING_SECRET = os.environ.get("SM_EDGE_SIGNING_SECRET", "key").encode("utf-8")
+SIGNING_SECRET = os.environ.get("SM_EDGE_SIGNING_SECRET", "smKey").encode("utf-8")
 DEFAULT_USER_AGENT = os.environ.get(
     "SM_USER_AGENT",
     "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1"
@@ -131,6 +131,134 @@ def resolve_channel_metadata(category: str) -> Tuple[str, str]:
         return "GLOBAL", "en"
 
 
+def parse_raw_json_body(raw_text: str) -> Dict[str, Any]:
+    """
+    Parses the edge function JSON body.
+    Matches the app behavior: strips surrounding quotes and unescapes '\"'
+    if the payload is returned as a double-encoded JSON string.
+    """
+    text = raw_text.strip()
+    if len(text) >= 2 and text[0] == '"' and text[-1] == '"':
+        text = text[1:-1].replace('\\"', '"')
+    return json.loads(text)
+
+
+def _extract_drm(item: Dict[str, Any], fallback: Optional[Dict[str, Any]] = None) -> Tuple[Optional[str], Optional[str]]:
+    """Extracts ClearKey DRM (kid, key) from drm object or flat fields."""
+    drm = item.get("drm")
+    if isinstance(drm, dict) and drm.get("kid") and drm.get("key"):
+        return str(drm["kid"]), str(drm["key"])
+    if item.get("kid") and item.get("key"):
+        return str(item["kid"]), str(item["key"])
+    if fallback:
+        return _extract_drm(fallback)
+    return None, None
+
+
+def _normalize_channel_entries(ch: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """
+    Flattens a channel item from the sm-channels schema into one or more
+    standard channel dicts (one per valid server stream).
+    """
+    ch_id = ch.get("id", "")
+    name = (ch.get("name") or "Unknown Channel").strip()
+    logo = (ch.get("logo") or "").strip()
+
+    servers = ch.get("servers")
+    if not isinstance(servers, list) or not servers:
+        # Flat / legacy fallback
+        stream_url = (ch.get("stream_url") or ch.get("streamUrl") or ch.get("url") or "").strip()
+        if not stream_url:
+            return []
+        kid, key = _extract_drm(ch)
+        return [{
+            "id": ch_id,
+            "name": name,
+            "logo": logo,
+            "stream_url": stream_url,
+            "referer": ch.get("reffer") or ch.get("referer"),
+            "origin": ch.get("origin"),
+            "user_agent": ch.get("user_agent") or ch.get("userAgent"),
+            "cookie": ch.get("cookie"),
+            "kid": kid,
+            "key": key,
+        }]
+
+    valid_servers = []
+    for srv in servers:
+        if not isinstance(srv, dict):
+            continue
+        stream_url = (srv.get("stream_url") or srv.get("streamUrl") or srv.get("url") or "").strip()
+        if not stream_url:
+            continue
+        valid_servers.append((srv, stream_url))
+
+    multi = len(valid_servers) > 1
+    entries: List[Dict[str, Any]] = []
+    for srv, stream_url in valid_servers:
+        display_name = name
+        if multi:
+            label = (srv.get("quality") or srv.get("name") or "").strip()
+            if label:
+                display_name = f"{name} ({label})"
+        kid, key = _extract_drm(srv, fallback=ch)
+        entries.append({
+            "id": ch_id,
+            "name": display_name,
+            "logo": logo,
+            "stream_url": stream_url,
+            "referer": srv.get("reffer") or srv.get("referer") or ch.get("reffer") or ch.get("referer"),
+            "origin": srv.get("origin") or ch.get("origin"),
+            "user_agent": srv.get("user_agent") or srv.get("userAgent") or ch.get("user_agent") or ch.get("userAgent"),
+            "cookie": srv.get("cookie") or ch.get("cookie"),
+            "kid": kid,
+            "key": key,
+        })
+    return entries
+
+
+def normalize_channels_payload(data: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Normalizes either:
+    - New `sm-channels` format: {app_name, developed_by, telegram_channel, channels: [...]}
+    - Legacy `get-channels` format: {app_name, developed_by, telegram_channel, categories: [...]}
+    into the canonical {..., categories: [{name, channels: [...]}]} structure.
+    """
+    if isinstance(data.get("categories"), list) and data["categories"]:
+        normalized_cats = []
+        for cat in data["categories"]:
+            flat_channels: List[Dict[str, Any]] = []
+            for ch in cat.get("channels") or []:
+                flat_channels.extend(_normalize_channel_entries(ch))
+            normalized_cats.append({
+                "name": (cat.get("name") or "Other").strip(),
+                "channels": flat_channels,
+            })
+        return {
+            "app_name": data.get("app_name", "SM IPTV"),
+            "developed_by": data.get("developed_by", "Monirul Islam"),
+            "telegram_channel": data.get("telegram_channel", ""),
+            "categories": normalized_cats,
+        }
+
+    grouped: Dict[str, List[Dict[str, Any]]] = {}
+    for ch in data.get("channels") or []:
+        if not isinstance(ch, dict):
+            continue
+        cat_name = (ch.get("category") or "Other").strip()
+        grouped.setdefault(cat_name, []).extend(_normalize_channel_entries(ch))
+
+    return {
+        "app_name": data.get("app_name", "SM IPTV"),
+        "developed_by": data.get("developed_by", "Monirul Islam"),
+        "telegram_channel": data.get("telegram_channel", ""),
+        "categories": [
+            {"name": cat_name, "channels": ch_list}
+            for cat_name, ch_list in grouped.items()
+        ],
+    }
+
+
 def fetch_channels_data(url: str = SUPABASE_EDGE_URL, timeout: int = 15, retries: int = 3) -> Dict[str, Any]:
     """Fetches channels payload with dynamic timestamp and HMAC signature."""
     last_err = None
@@ -149,7 +277,7 @@ def fetch_channels_data(url: str = SUPABASE_EDGE_URL, timeout: int = 15, retries
                 if resp.status != 200:
                     raise RuntimeError(f"Unexpected status code {resp.status}")
                 raw_bytes = resp.read()
-                return json.loads(raw_bytes.decode("utf-8"))
+                return parse_raw_json_body(raw_bytes.decode("utf-8"))
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, Exception) as e:
             last_err = e
             time.sleep(2 * (attempt + 1))
@@ -211,6 +339,7 @@ def format_channel_m3u(ch: Dict[str, Any], group_title: str) -> List[str]:
 def build_playlists(data: Dict[str, Any], output_dir: str = OUTPUT_DIR) -> Dict[str, Any]:
     """Generates category M3U files, master all.m3u, and metadata catalog."""
     os.makedirs(output_dir, exist_ok=True)
+    data = normalize_channels_payload(data)
     categories = data.get("categories", [])
     now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
@@ -281,6 +410,15 @@ def build_playlists(data: Dict[str, Any], output_dir: str = OUTPUT_DIR) -> Dict[
     catalog_path = os.path.join(output_dir, "categories.json")
     with open(catalog_path, "w", encoding="utf-8") as f:
         json.dump(catalog, f, indent=2, ensure_ascii=False)
+
+    # Prune obsolete category playlists not present in active categories
+    for fname in os.listdir(output_dir):
+        if fname.endswith(".m3u") and fname not in active_filenames:
+            try:
+                os.remove(os.path.join(output_dir, fname))
+                print(f"   [Prune] Removed obsolete category playlist: {fname}")
+            except Exception as e:
+                print(f"   [Prune Warning] Could not delete {fname}: {e}")
 
     return catalog
 
@@ -539,7 +677,8 @@ def main():
     print(f"[{datetime.now(timezone.utc).isoformat()}] Starting SM IPTV Latest Edge Sync...")
     print(f"1. Fetching linear channels from Supabase Edge Function...")
     print(f"   Endpoint: {SUPABASE_EDGE_URL}")
-    data = fetch_channels_data()
+    raw_data = fetch_channels_data()
+    data = normalize_channels_payload(raw_data)
     cats = data.get("categories", [])
     print(f"   Retrieved {len(cats)} categories from upstream.")
 
