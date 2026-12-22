@@ -45,6 +45,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install boto3
 
       - name: Generate Raw Category Playlists & Catalog
         id: generate
@@ -98,3 +99,13 @@ jobs:
           else
             echo "No changes detected across playlists and output."
           fi
+
+      - name: Upload Playlists to Cloudflare R2
+        if: steps.generate.outputs.fallback != 'true'
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+        run: |
+          python scripts/upload_to_r2.py
