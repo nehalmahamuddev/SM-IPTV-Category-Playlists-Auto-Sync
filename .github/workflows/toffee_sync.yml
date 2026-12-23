@@ -63,3 +63,46 @@ jobs:
           else
             echo "No changes detected across Toffee playlist and output."
           fi
+
+      - name: Prepare static site for Cloudflare Pages
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp _headers _redirects _site/
+          [ -d playlists ] && cp -r playlists _site/playlists || true
+          [ -d output ] && cp -r output _site/output || true
+          [ -f playlist.m3u ] && cp playlist.m3u _site/playlist.m3u || true
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || 'aa99ddc40153ab1ceab9f2b9f26b2c85' }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN secret is not set; skipping Cloudflare Pages deploy."
+            exit 0
+          fi
+          npx --yes wrangler@4 pages deploy _site \
+            --project-name sm-iptv-playlists \
+            --branch main \
+            --commit-dirty=true
+
+      - name: Purge Cloudflare Cache (Toffee)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID || '112524284d69d92fc85fbd6b9d62d82a' }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN secret is not set; skipping Cloudflare cache purge."
+            exit 0
+          fi
+          RESPONSE=$(curl -sS -w "\n%{http_code}" -X POST \
+            "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"files":["https://playlist.nehal.bond/playlist/toffee.m3u","https://playlist.nehal.bond/playlists/toffee.m3u"]}')
+          BODY=$(echo "$RESPONSE" | sed '$d')
+          CODE=$(echo "$RESPONSE" | tail -n1)
+          echo "Purge response ($CODE): $BODY"
+          test "$CODE" -eq 200
+          echo "$BODY" | python -c "import sys,json; sys.exit(0 if json.load(sys.stdin).get('success') else 1)"
