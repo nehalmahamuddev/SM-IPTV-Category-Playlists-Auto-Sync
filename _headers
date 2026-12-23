@@ -1,0 +1,27 @@
+/playlists/*.m3u
+  Content-Type: application/vnd.apple.mpegurl; charset=utf-8
+  Cache-Control: public, max-age=1800, stale-while-revalidate=600
+  Access-Control-Allow-Origin: *
+
+/output/*.m3u
+  Content-Type: application/vnd.apple.mpegurl; charset=utf-8
+  Cache-Control: public, max-age=1800, stale-while-revalidate=600
+  Access-Control-Allow-Origin: *
+
+/playlist/*.m3u
+  Content-Type: application/vnd.apple.mpegurl; charset=utf-8
+  Cache-Control: public, max-age=1800, stale-while-revalidate=600
+  Access-Control-Allow-Origin: *
+
+/playlist.m3u
+  Content-Type: application/vnd.apple.mpegurl; charset=utf-8
+  Cache-Control: public, max-age=600, stale-while-revalidate=300
+  Access-Control-Allow-Origin: *
+
+/playlist/toffee.m3u
+  ! Cache-Control
+  Cache-Control: public, max-age=600, stale-while-revalidate=300
+
+/playlists/toffee.m3u
+  ! Cache-Control
+  Cache-Control: public, max-age=600, stale-while-revalidate=300
