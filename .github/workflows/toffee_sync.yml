@@ -32,6 +32,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install boto3
 
       - name: Sync Toffee Playlists (DB Sync Disabled)
         env:
@@ -63,6 +64,15 @@ jobs:
           else
             echo "No changes detected across Toffee playlist and output."
           fi
+
+      - name: Upload Playlists to Cloudflare R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+        run: |
+          python scripts/upload_to_r2.py
 
       - name: Prepare static site for Cloudflare Pages
         run: |
@@ -100,7 +110,7 @@ jobs:
             "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
             -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
             -H "Content-Type: application/json" \
-            --data '{"files":["https://playlist.nehal.bond/playlist/toffee.m3u","https://playlist.nehal.bond/playlists/toffee.m3u"]}')
+            --data '{"files":["https://playlist.nehal.bond/playlist/toffee.m3u","https://playlist.nehal.bond/playlists/toffee.m3u","https://playlist.nehal.bond/output/toffee.json","https://playlist.nehal.bond/output/combined.m3u","https://playlist.nehal.bond/output/combined.json","https://cdn.nehal.bond/playlists/toffee.m3u","https://cdn.nehal.bond/output/toffee.json","https://cdn.nehal.bond/output/combined.m3u","https://cdn.nehal.bond/output/combined.json"]}')
           BODY=$(echo "$RESPONSE" | sed '$d')
           CODE=$(echo "$RESPONSE" | tail -n1)
           echo "Purge response ($CODE): $BODY"
